@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lista de espera odontológica</title>
-<meta name="claude:search" content="Formulário elegante de lista de espera para atendimento odontológico, em vinho e preto, com uma pergunta por tela e transições suaves. A pessoa informa nome, idade, telefone, cidade, motivo da procura e última ida ao dentista, e conta como está o seu sorriso. Ao final as respostas seguem pelo WhatsApp e aparece uma tela de agradecimento.">
+<meta name="claude:search" content="Formulário elegante de lista de espera para atendimento odontológico, em vinho e preto, com uma pergunta por tela e transições suaves. Traz uma apresentação da dentista com abas de perguntas frequentes. A pessoa informa nome, idade, telefone, cidade, motivo da procura e última ida ao dentista, e conta como está o seu sorriso. Ao final as respostas seguem pelo WhatsApp e aparece uma tela de agradecimento.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -89,6 +89,29 @@ textarea{resize:none;min-height:110px;font-size:20px}
 .consent{display:flex;gap:14px;align-items:flex-start;color:#e6d3dd;margin-top:30px;cursor:pointer}
 .consent input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:#d890bd}
 
+/* sobre */
+.about{padding:clamp(24px,5vw,64px) max(6vw,20px);justify-content:center}
+.about .in3{max-width:min(680px,calc(100vw - 100vh*.8 - 8vw));width:100%}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:34px}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:12px 4px;margin-right:22px;min-height:48px;color:var(--soft);font-size:16px;font-weight:400;transition:color .3s,border-color .3s;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
+.panes{display:grid}
+.pane{grid-area:1/1;transition:opacity .5s var(--e),transform .5s var(--e)}
+.pane[hidden]{display:block!important;visibility:hidden;opacity:0;transform:translateY(16px);pointer-events:none}
+.pane h2{font-size:clamp(34px,4.6vw,54px);margin:0 0 22px}
+.pane p{color:#e6d3dd;font-size:17px;margin:0 0 16px;max-width:36em}
+.cred{display:grid;gap:12px;margin:26px 0 0;padding:0;list-style:none}
+.cred li{padding-left:20px;position:relative;color:var(--ink)}
+.cred li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:1px;background:var(--acc)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;font-weight:500;min-height:48px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:Inter,sans-serif;font-weight:300;font-size:24px;color:var(--acc);transition:transform .3s var(--e)}
+details[open] summary::after{transform:rotate(45deg)}
+details .ans{padding:0 0 22px;color:#e6d3dd}
+details .ch{margin-top:4px}
+.ch .tg{display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
+
 /* final */
 .done{justify-content:center;padding:clamp(32px,6vw,80px) max(6vw,20px)}
 .done .in2{max-width:min(720px,calc(100vw - 100vh*.8 - 10vw));width:100%}
@@ -103,7 +126,7 @@ pre{white-space:pre-wrap;border-top:1px solid var(--line);padding-top:22px;font:
  .bgp{background-position:right top;background-size:auto 85vh}
  .shade{background:linear-gradient(0deg,#080307 0%,#080307 30vh,rgba(30,6,22,.8) 48vh,rgba(60,14,45,.45) 85vh)}
  body.inq .shade{background:rgba(8,3,7,.86)}
- .intro,.q,.done .in2{max-width:760px}
+ .intro,.q,.done .in2,.about .in3{max-width:760px}
  .cover{align-items:end}
    .two{grid-template-columns:minmax(0,1fr)}
  .scale{grid-template-columns:repeat(6,minmax(0,1fr))}
@@ -118,13 +141,50 @@ pre{white-space:pre-wrap;border-top:1px solid var(--line);padding-top:22px;font:
 <section class="view" id="vCover">
  <div class="cover">
   <div class="intro">
-   <p class="tag">Cirurgiã-dentista</p>
+   <p class="tag">Dra. Giovanna · Cirurgiã-dentista</p>
    <h1 class="serif">Um sorriso cuidado <em>com calma</em> e atenção</h1>
    <p>Estou abrindo uma lista de espera para novos pacientes. Me conte um pouco sobre você e o seu sorriso, e eu entro em contato para marcar seu atendimento.</p>
-   <button class="go" id="start" type="button">Entrar na lista de espera <span>→</span></button>
+   <button class="go" id="start" type="button">Conhecer e entrar na lista <span>→</span></button>
    <div class="meta">
     <div><b>Natal e Brejinho</b>Você escolhe a cidade</div>
     <div><b>Cerca de 2 minutos</b>Uma pergunta por vez</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="view about off" id="vAbout">
+ <div class="in3">
+  <div class="tabs" role="tablist">
+   <button type="button" role="tab" id="t1" aria-selected="true" aria-controls="p1">Sobre mim</button>
+   <button type="button" role="tab" id="t2" aria-selected="false" aria-controls="p2">Perguntas frequentes</button>
+   <button type="button" role="tab" id="t3" aria-selected="false" aria-controls="p3">Vamos começar</button>
+  </div>
+  <div class="panes">
+   <div class="pane" id="p1" role="tabpanel" aria-labelledby="t1">
+    <h2 class="serif">Olá, eu sou a Giovanna</h2>
+    <p>Sou cirurgiã-dentista e acredito que cada sorriso carrega uma história. Por isso, meu atendimento começa ouvindo você: suas necessidades, suas expectativas e até os seus receios.</p>
+    <p>Meu desejo é cuidar de você com atenção de verdade, explicando cada etapa e construindo junto um tratamento que faça sentido para a sua vida, para que você saia do consultório seguro(a) e feliz com o seu sorriso.</p>
+    <ul class="cred">
+     <li>Pós-graduada em Cirurgia Oral pelo grupo Innovation</li>
+     <li>Especialização em Periodontia e Implantodontia em andamento no IOA</li>
+    </ul>
+    <div class="act"><button class="ok" type="button" data-tab="2">Perguntas frequentes</button></div>
+   </div>
+   <div class="pane" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+    <h2 class="serif">Perguntas frequentes</h2>
+    <details open><summary>Em quais cidades você atende?</summary><div class="ans">Atendo em <b>Natal</b> e em <b>Brejinho</b>. No formulário você escolhe onde prefere ser atendido(a).</div></details>
+    <details><summary>Quais procedimentos você realiza?</summary><div class="ans"><div class="ch">
+     <span class="tg">Avaliação</span><span class="tg">Biópsia</span><span class="tg">Limpeza</span><span class="tg">Restauração</span><span class="tg">Cirurgia</span><span class="tg">Gengivoplastia</span><span class="tg">Clareamento dentário</span>
+    </div></div></details>
+    <details><summary>Como funciona a lista de espera?</summary><div class="ans">Você responde algumas perguntas rápidas e suas respostas chegam direto no meu WhatsApp. Depois eu entro em contato para combinar o seu atendimento.</div></details>
+    <div class="act"><button class="ok" type="button" data-tab="3">Vamos começar</button></div>
+   </div>
+   <div class="pane" id="p3" role="tabpanel" aria-labelledby="t3" hidden>
+    <h2 class="serif">Vamos começar?</h2>
+    <p>Agora quero conhecer você. São algumas perguntas rápidas, uma por vez, sobre você e o seu sorriso. Leva cerca de 2 minutos.</p>
+    <p>No final, suas respostas seguem para o meu WhatsApp e eu entro em contato para marcar o seu atendimento.</p>
+    <div class="act"><button class="ok" type="button" id="begin">Começar as perguntas →</button></div>
    </div>
   </div>
  </div>
@@ -158,7 +218,7 @@ const Q = [
  {id:"nome",t:()=>"Para começar, qual é o seu nome completo?",type:"text",ph:"Digite seu nome",req:v=>v.trim().split(/\s+/).length>=2||"Escreva nome e sobrenome."},
  {id:"contato",t:()=>`Prazer, ${esc(first())}. Como posso falar com você?`,type:"contato"},
  {id:"cidade",t:()=>"Em qual cidade você prefere ser atendido(a)?",type:"big",opts:[["Natal","Atendimento em Natal"],["Brejinho","Atendimento em Brejinho"]],req:1},
- {id:"motivo",t:()=>"O que te traz até aqui?",hint:"Pode marcar mais de um.",type:"multi",outro:true,opts:["Avaliação / check-up","Limpeza","Dor de dente","Sensibilidade","Cárie ou restauração","Gengiva sangrando","Clareamento","Estética do sorriso","Dente do siso / extração","Mau hálito"],req:1},
+ {id:"motivo",t:()=>"O que te traz até aqui?",hint:"Pode marcar mais de um.",type:"multi",outro:true,opts:["Avaliação","Limpeza","Restauração (cárie, dente quebrado)","Clareamento dental","Gengivoplastia (estética da gengiva)","Cirurgia (siso, extração)","Biópsia (lesão ou alteração na boca)"],req:1},
  {id:"tempo",t:()=>"Há quanto tempo você foi ao dentista pela última vez?",type:"one",opts:["Menos de 6 meses","De 6 meses a 1 ano","De 1 a 2 anos","Mais de 2 anos","Não lembro"],req:1},
  {id:"incomodo",t:()=>"Você sente algum incômodo neste momento?",type:"one",opts:["Sim, sinto dor","Um pouco de desconforto","Não, está tudo bem"],note:{when:"Sim, sinto dor",txt:"Dor não precisa esperar. Vou priorizar o seu contato."}},
  {id:"nota",t:()=>"De 0 a 10, quanto você gosta do seu sorriso hoje?",type:"scale"},
@@ -194,7 +254,7 @@ const picked=n=>[...form.querySelectorAll(`input[name="${n}"]:checked`)].map(e=>
 let cur=-1,busy=false;
 const qs=[...form.querySelectorAll(".q")];
 
-function show(view){document.body.classList.toggle("inq",view!=="vCover");for(const v of ["vCover","vForm","vDone"])$(v).classList.toggle("off",v!==view);window.scrollTo({top:0})}
+function show(view){document.body.classList.toggle("inq",view!=="vCover");for(const v of ["vCover","vAbout","vForm","vDone"])$(v).classList.toggle("off",v!==view);window.scrollTo({top:0})}
 function go(n,dir=1){
  if(busy||n<0||n>=Q.length)return;
  busy=true;
@@ -223,8 +283,12 @@ form.addEventListener("change",e=>{
  if(q.note){const w=[].concat(q.note.when);$("note"+i).classList.toggle("on",w.includes(t.value))}
  if(t.type==="radio"&&!q.consent){$("err"+i).textContent="";const d=q.note&&[].concat(q.note.when).includes(t.value)?1500:420;setTimeout(()=>{if(cur===i)go(i+1)},d)}
 });
-$("start").addEventListener("click",()=>{show("vForm");if(cur<0)go(0)});
-$("prev").addEventListener("click",()=>{cur===0?show("vCover"):go(cur-1,-1)});
+const tab=n=>{for(const k of [1,2,3]){$("t"+k).setAttribute("aria-selected",k===n);$("p"+k).hidden=k!==n}};
+for(const k of [1,2,3])$("t"+k).addEventListener("click",()=>tab(k));
+for(const b of document.querySelectorAll("[data-tab]"))b.addEventListener("click",()=>tab(+b.dataset.tab));
+$("start").addEventListener("click",()=>show("vAbout"));
+$("begin").addEventListener("click",()=>{show("vForm");if(cur<0)go(0)});
+$("prev").addEventListener("click",()=>{cur===0?show("vAbout"):go(cur-1,-1)});
 
 let texto="";
 function build(){
