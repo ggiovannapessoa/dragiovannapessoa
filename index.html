@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista de espera odontológica</title>
+<meta name="claude:search" content="Formulário elegante de lista de espera para atendimento odontológico, em vinho e preto, com uma pergunta por tela e transições suaves. A pessoa informa nome, idade, telefone, cidade, motivo da procura e última ida ao dentista, e conta como está o seu sorriso. Ao final as respostas seguem pelo WhatsApp e aparece uma tela de agradecimento.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080307;--navy:#4a1238;--ink:#f8f1f4;--soft:#c3a7b7;--line:rgba(225,170,200,.18);--acc:#d890bd;--e:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;font-weight:300;overflow-x:clip}
+.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;letter-spacing:-.01em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+/* fundo */
+.bgp{position:fixed;inset:0;z-index:0;pointer-events:none;background:url(foto.jpg) right top/auto 125% no-repeat,var(--bg);animation:fade 1.4s var(--e) both}
+.shade{position:fixed;inset:0;z-index:0;pointer-events:none;background:
+ linear-gradient(90deg,#080307 0%,#080307 calc(100% - 100vh*.8 - 20px),rgba(30,6,22,.78) calc(100% - 100vh*.8 + 160px),rgba(60,14,45,.45) 100%),
+ linear-gradient(0deg,rgba(8,3,7,.85),transparent 40%),radial-gradient(70% 60% at 80% 30%,transparent 40%,rgba(8,3,7,.5))}
+@keyframes fade{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+.stage{position:relative;z-index:1;min-height:100%;display:grid}
+.view{grid-area:1/1;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;transition:opacity .7s var(--e),transform .7s var(--e)}
+.view.off{opacity:0;transform:translateY(24px);pointer-events:none;visibility:hidden;transition:opacity .5s var(--e),transform .5s var(--e),visibility 0s .5s}
+
+/* capa */
+.cover{display:grid;align-items:center;min-height:100vh;min-height:100dvh;margin:0;width:100%;padding:clamp(28px,5vw,64px) max(6vw,20px)}
+.intro{max-width:min(620px,calc(100vw - 100vh*.8 - 8vw));display:flex;flex-direction:column;justify-content:center}
+.tag{color:var(--soft);font-size:15px;margin:0 0 26px;display:flex;align-items:center;gap:14px}
+.tag::before{content:"";width:36px;height:1px;background:var(--acc)}
+.intro h1{font-size:clamp(44px,6.2vw,80px);margin:0}
+.intro h1 em{font-style:italic;color:#f0bfd9}
+.intro p{color:#e6d3dd;font-size:17px;max-width:30em;margin:26px 0 38px}
+.go{display:inline-flex;align-items:center;gap:14px;align-self:flex-start;background:var(--ink);color:#16040f;border:0;border-radius:999px;padding:16px 30px;font-weight:500;font-size:16px;min-height:54px;transition:transform .3s var(--e),box-shadow .3s}
+.go:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(216,144,189,.25)}
+.go span{transition:transform .3s var(--e)}.go:hover span{transform:translateX(4px)}
+.meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:44px;color:var(--soft);font-size:14px}
+.meta b{display:block;color:var(--ink);font-weight:500;font-size:15px}
+
+/* perguntas */
+.top{display:flex;align-items:center;gap:18px;padding:22px max(6vw,20px)}
+.back{background:none;border:1px solid var(--line);border-radius:999px;width:44px;height:44px;display:grid;place-items:center;flex:none;transition:border-color .3s}
+.back:hover{border-color:var(--acc)}
+.bar{flex:1;height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8e2a63,var(--acc));transition:width .7s var(--e)}
+.count{color:var(--soft);font-size:14px;flex:none;font-variant-numeric:tabular-nums}
+.qwrap{flex:1;display:grid;align-items:center;padding:12px max(6vw,20px) 48px}
+.q{grid-area:1/1;max-width:min(760px,calc(100vw - 100vh*.8 - 10vw));width:100%;margin:0;transition:opacity .55s var(--e),transform .55s var(--e)}
+.q.out{opacity:0;transform:translateY(-28px);pointer-events:none}
+.q.in{opacity:0;transform:translateY(32px)}
+.q.back-in{opacity:0;transform:translateY(-32px)}
+.q.back-out{opacity:0;transform:translateY(28px)}
+.q[hidden]{display:block!important;visibility:hidden;opacity:0;pointer-events:none}
+.n{color:var(--acc);font-size:14px;margin:0 0 14px}
+.q h2{font-size:clamp(32px,4.6vw,52px);margin:0}
+.hint{color:var(--soft);margin:14px 0 0}
+.field{margin-top:34px;display:grid;gap:22px}
+.line{display:grid;gap:6px}
+.line label{color:var(--soft);font-size:14px}
+input[type=text],input[type=tel],input[type=number],textarea{font:inherit;font-weight:300;font-size:clamp(20px,2.6vw,26px);color:var(--ink);background:transparent;border:0;border-bottom:1px solid rgba(225,170,200,.35);padding:10px 2px;width:100%;transition:border-color .3s;border-radius:0}
+input:focus,textarea:focus{outline:none;border-bottom-color:var(--acc)}
+input::placeholder,textarea::placeholder{color:#8a6a7b}
+textarea{resize:none;min-height:110px;font-size:20px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px}
+.ch{display:flex;flex-wrap:wrap;gap:10px}
+.c{position:relative}
+.c input{position:absolute;opacity:0;inset:0;margin:0}
+.c b{display:flex;align-items:center;gap:10px;min-height:48px;padding:11px 20px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.02);font-weight:400;cursor:pointer;transition:background .3s var(--e),border-color .3s,color .3s,transform .2s}
+.c b:hover{border-color:rgba(216,144,189,.6)}
+.c input:checked+b{background:var(--ink);color:#16040f;border-color:var(--ink)}
+.c input:focus-visible+b{outline:2px solid var(--acc);outline-offset:3px}
+.c:active b{transform:scale(.97)}
+.big .c{flex:1 1 220px}
+.big .c b{border-radius:20px;min-height:120px;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:22px 24px;font-family:"Cormorant Garamond",Georgia,serif;font-size:34px;font-weight:500}
+.big .c b small{font-family:Inter,sans-serif;font-size:14px;font-weight:400;opacity:.7}
+.scale{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px}
+.scale .c b{justify-content:center;padding:0;border-radius:12px;min-height:54px;font-size:17px}
+.ends{display:flex;justify-content:space-between;color:var(--soft);font-size:14px;margin-top:10px}
+.note{margin:0;color:#f3d2e3;font-style:italic;font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;line-height:1.3;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s var(--e),opacity .6s}
+.note.on{max-height:120px;opacity:1}
+.act{display:flex;align-items:center;gap:18px;margin-top:38px;flex-wrap:wrap}
+.ok{background:var(--ink);color:#16040f;border:0;border-radius:999px;padding:14px 28px;min-height:50px;font-weight:500;transition:transform .3s var(--e),opacity .3s}
+.ok:hover{transform:translateY(-2px)}
+.kbd{color:var(--soft);font-size:14px}
+.err{color:#ffb3c1;font-size:15px;margin:0;min-height:1.4em}
+.consent{display:flex;gap:14px;align-items:flex-start;color:#e6d3dd;margin-top:30px;cursor:pointer}
+.consent input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:#d890bd}
+
+/* final */
+.done{justify-content:center;padding:clamp(32px,6vw,80px) max(6vw,20px)}
+.done .in2{max-width:min(720px,calc(100vw - 100vh*.8 - 10vw));width:100%}
+.done h2{font-size:clamp(40px,6vw,68px);margin:0}
+.done p{color:#e6d3dd;font-size:17px;max-width:34em}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0}
+.ghost{background:transparent;border:1px solid var(--line);border-radius:999px;padding:14px 24px;min-height:50px;color:var(--ink)}
+a.ok{text-decoration:none;display:inline-flex;align-items:center}
+pre{white-space:pre-wrap;border-top:1px solid var(--line);padding-top:22px;font:14px/1.7 Inter,sans-serif;color:var(--soft);margin:0}
+
+@media(max-width:980px),(max-aspect-ratio:4/3){
+ .bgp{background-position:right top;background-size:auto 85vh}
+ .shade{background:linear-gradient(0deg,#080307 0%,#080307 30vh,rgba(30,6,22,.8) 48vh,rgba(60,14,45,.45) 85vh)}
+ body.inq .shade{background:rgba(8,3,7,.86)}
+ .intro,.q,.done .in2{max-width:760px}
+ .cover{align-items:end}
+   .two{grid-template-columns:minmax(0,1fr)}
+ .scale{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="bgp"></div><div class="shade"></div>
+<div class="stage">
+
+<section class="view" id="vCover">
+ <div class="cover">
+  <div class="intro">
+   <p class="tag">Cirurgiã-dentista</p>
+   <h1 class="serif">Um sorriso cuidado <em>com calma</em> e atenção</h1>
+   <p>Estou abrindo uma lista de espera para novos pacientes. Me conte um pouco sobre você e o seu sorriso, e eu entro em contato para marcar seu atendimento.</p>
+   <button class="go" id="start" type="button">Entrar na lista de espera <span>→</span></button>
+   <div class="meta">
+    <div><b>Natal e Brejinho</b>Você escolhe a cidade</div>
+    <div><b>Cerca de 2 minutos</b>Uma pergunta por vez</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="view off" id="vForm">
+ <div class="top">
+  <button class="back" id="prev" type="button" aria-label="Voltar"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button>
+  <div class="bar"><i id="bar"></i></div>
+  <span class="count" id="count"></span>
+ </div>
+ <form class="qwrap" id="form" novalidate></form>
+</section>
+
+<section class="view done off" id="vDone">
+ <div class="in2">
+  <h2 class="serif" id="doneTitle">Obrigada!</h2>
+  <p>Fico muito feliz pelo seu interesse no meu trabalho. Em breve entro em contato para combinar o seu atendimento.</p>
+ </div>
+</section>
+</div>
+
+<script>
+{
+const WHATSAPP = "5584992101991";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const first = () => ($("nome")?.value.trim().split(/\s+/)[0]||"");
+
+const Q = [
+ {id:"nome",t:()=>"Para começar, qual é o seu nome completo?",type:"text",ph:"Digite seu nome",req:v=>v.trim().split(/\s+/).length>=2||"Escreva nome e sobrenome."},
+ {id:"contato",t:()=>`Prazer, ${esc(first())}. Como posso falar com você?`,type:"contato"},
+ {id:"cidade",t:()=>"Em qual cidade você prefere ser atendido(a)?",type:"big",opts:[["Natal","Atendimento em Natal"],["Brejinho","Atendimento em Brejinho"]],req:1},
+ {id:"motivo",t:()=>"O que te traz até aqui?",hint:"Pode marcar mais de um.",type:"multi",outro:true,opts:["Avaliação / check-up","Limpeza","Dor de dente","Sensibilidade","Cárie ou restauração","Gengiva sangrando","Clareamento","Estética do sorriso","Dente do siso / extração","Mau hálito"],req:1},
+ {id:"tempo",t:()=>"Há quanto tempo você foi ao dentista pela última vez?",type:"one",opts:["Menos de 6 meses","De 6 meses a 1 ano","De 1 a 2 anos","Mais de 2 anos","Não lembro"],req:1},
+ {id:"incomodo",t:()=>"Você sente algum incômodo neste momento?",type:"one",opts:["Sim, sinto dor","Um pouco de desconforto","Não, está tudo bem"],note:{when:"Sim, sinto dor",txt:"Dor não precisa esperar. Vou priorizar o seu contato."}},
+ {id:"nota",t:()=>"De 0 a 10, quanto você gosta do seu sorriso hoje?",type:"scale"},
+ {id:"sonho",t:()=>`${esc(first())}, se pudesse mudar uma coisa no seu sorriso, o que seria?`,hint:"Opcional, mas me ajuda muito a entender o que você espera.",type:"area",ph:"Ex.: sorrir nas fotos sem vergonha"},
+ {id:"medo",t:()=>"Você sente medo ou ansiedade ao ir ao dentista?",type:"one",opts:["Sim, bastante","Um pouco","Não"],note:{when:["Sim, bastante","Um pouco"],txt:"Você não está sozinho(a). Vamos no seu ritmo, conversando antes de cada etapa."}},
+ {id:"importa",t:()=>"O que é mais importante para você em um atendimento?",hint:"Pode marcar mais de um.",type:"multi",opts:["Atendimento sem dor","Explicação clara do tratamento","Pontualidade","Ambiente acolhedor","Preço justo","Resultado estético"]},
+ {id:"periodo",t:()=>"Qual o melhor período para você?",type:"one",opts:["Manhã","Tarde","Tanto faz"]},
+ {id:"origem",t:()=>"Por último: como você conheceu o meu trabalho?",type:"one",opts:["Instagram","Indicação de amigo ou familiar","Já sou paciente","Outro"],consent:true}
+];
+
+const form=$("form");
+const chip=(name,type,v,i,inner)=>`<label class="c"><input type="${type}" name="${name}" id="${name}${i}" value="${esc(v)}"><b>${inner||esc(v)}</b></label>`;
+function body(q){
+ switch(q.type){
+  case "text": return `<input type="text" id="${q.id}" autocomplete="name" placeholder="${q.ph}">`;
+  case "contato": return `<div class="two"><div class="line"><label for="idade">Idade</label><input type="number" id="idade" inputmode="numeric" min="0" max="120" placeholder="00"></div><div class="line"><label for="tel">Telefone (WhatsApp)</label><input type="tel" id="tel" autocomplete="tel" placeholder="(84) 9 0000-0000"></div></div>`;
+  case "big": return `<div class="ch big">${q.opts.map(([v,s],i)=>chip(q.id,"radio",v,i,`${esc(v)}<small>${esc(s)}</small>`)).join("")}</div>`;
+  case "one": return `<div class="ch">${q.opts.map((v,i)=>chip(q.id,"radio",v,i)).join("")}</div>`;
+  case "multi": return `<div class="ch">${q.opts.map((v,i)=>chip(q.id,"checkbox",v,i)).join("")}</div>${q.outro?`<input type="text" id="${q.id}Outro" placeholder="Outro motivo ou detalhe" aria-label="Outro motivo">`:""}`;
+  case "scale": return `<div><div class="scale">${Array.from({length:11},(_,i)=>chip(q.id,"radio",i,i)).join("")}</div><div class="ends"><span>Nada</span><span>Amo meu sorriso</span></div></div>`;
+  case "area": return `<textarea id="${q.id}" placeholder="${q.ph}"></textarea>`;
+ }
+}
+form.innerHTML = Q.map((q,i)=>`<div class="q" data-i="${i}" hidden>
+ <p class="n">${i+1} de ${Q.length}</p><h2 class="serif" id="h${i}"></h2>${q.hint?`<p class="hint">${q.hint}</p>`:""}
+ <div class="field">${body(q)}${q.note?`<p class="note" id="note${i}">${q.note.txt}</p>`:""}</div>
+ ${q.consent?`<label class="consent"><input type="checkbox" id="lgpd"><span>Autorizo o uso destes dados apenas para contato e agendamento do meu atendimento.</span></label>`:""}
+ <p class="err" id="err${i}" role="alert"></p>
+ <div class="act">${i===Q.length-1?`<a class="ok" id="send" href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">Enviar respostas</a><span class="kbd">Abre o WhatsApp com suas respostas prontas</span>`:`<button class="ok" type="submit">Continuar</button><span class="kbd">ou pressione Enter</span>`}</div>
+</div>`).join("");
+
+const picked=n=>[...form.querySelectorAll(`input[name="${n}"]:checked`)].map(e=>e.value);
+let cur=-1,busy=false;
+const qs=[...form.querySelectorAll(".q")];
+
+function show(view){document.body.classList.toggle("inq",view!=="vCover");for(const v of ["vCover","vForm","vDone"])$(v).classList.toggle("off",v!==view);window.scrollTo({top:0})}
+function go(n,dir=1){
+ if(busy||n<0||n>=Q.length)return;
+ busy=true;
+ const old=qs[cur], nx=qs[n];
+ $("h"+n).innerHTML=Q[n].t();
+ if(old){old.classList.add(dir>0?"out":"back-out");}
+ nx.hidden=false;nx.classList.add(dir>0?"in":"back-in");
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{nx.classList.remove("in","back-in")}));
+ setTimeout(()=>{if(old){old.hidden=true;old.classList.remove("out","back-out")}busy=false;const f=nx.querySelector("input[type=text],input[type=number],textarea");if(f&&matchMedia("(hover:hover)").matches)f.focus({preventScroll:true})},matchMedia("(prefers-reduced-motion:reduce)").matches?0:560);
+ cur=n;
+ $("bar").style.width=((n)/Q.length*100)+"%";
+ $("count").textContent=`${n+1}/${Q.length}`;
+}
+function check(i){
+ const q=Q[i];let m="";
+ if(q.type==="text"&&q.req){const r=q.req($(q.id).value);if(r!==true)m=r}
+ if(q.type==="contato"){if(!$("idade").value)m="Informe sua idade.";else if($("tel").value.replace(/\D/g,"").length<10)m="Informe o telefone com DDD."}
+ if(q.req===1&&!picked(q.id).length&&!(q.outro&&$(q.id+"Outro").value.trim()))m="Escolha uma opção para continuar.";
+ if(q.consent&&!$("lgpd").checked)m="Marque a autorização para podermos entrar em contato.";
+ $("err"+i).textContent=m;return !m;
+}
+form.addEventListener("submit",e=>{e.preventDefault();if(!check(cur))return;cur<Q.length-1?go(cur+1):$("send").click()});
+form.addEventListener("click",e=>{if(e.target.id!=="send")return;if(!check(cur)){e.preventDefault();return}build();e.target.href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(texto);setTimeout(finish,400)});
+form.addEventListener("change",e=>{
+ const t=e.target,i=cur,q=Q[i];
+ if(q.note){const w=[].concat(q.note.when);$("note"+i).classList.toggle("on",w.includes(t.value))}
+ if(t.type==="radio"&&!q.consent){$("err"+i).textContent="";const d=q.note&&[].concat(q.note.when).includes(t.value)?1500:420;setTimeout(()=>{if(cur===i)go(i+1)},d)}
+});
+$("start").addEventListener("click",()=>{show("vForm");if(cur<0)go(0)});
+$("prev").addEventListener("click",()=>{cur===0?show("vCover"):go(cur-1,-1)});
+
+let texto="";
+function build(){
+ const motivos=[...picked("motivo")];const o=$("motivoOutro").value.trim();if(o)motivos.push(o);
+ const L=[["Nome",$("nome").value.trim()],["Idade",$("idade").value],["Telefone",$("tel").value.trim()],["Cidade",picked("cidade")[0]],["Motivo",motivos.join(", ")],["Última ida ao dentista",picked("tempo")[0]],["Incômodo agora",picked("incomodo")[0]],["Nota para o sorriso (0-10)",picked("nota")[0]],["O que mudaria no sorriso",$("sonho").value.trim()],["Medo de dentista",picked("medo")[0]],["Mais importante no atendimento",picked("importa").join(", ")],["Melhor período",picked("periodo")[0]],["Como conheceu",picked("origem")[0]]].filter(([,v])=>v!==undefined&&v!=="");
+ texto=`Olá, doutora! Me chamo ${$("nome").value.trim()} e acabei de preencher o formulário da sua lista de espera. Seguem minhas respostas:\n\n`+L.map(([k,v])=>`*${k}:* ${v}`).join("\n")+"\n\nFico no aguardo do seu contato para agendar meu atendimento. Obrigado(a)!";
+ }
+function finish(){
+ $("bar").style.width="100%";
+ $("doneTitle").textContent=`Obrigada, ${first()}!`;
+ show("vDone");
+}
+}
+</script>
+</body>
+</html>
